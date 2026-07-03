@@ -1,0 +1,5 @@
+- namme: Setup Load Balancer
+  hosts: lb
+  become: yes
+  roles: 
+    - nginx_lb

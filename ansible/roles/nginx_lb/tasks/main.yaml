@@ -1,0 +1,17 @@
+- name: Install Nginx
+  apt: 
+    name: nginx
+    state: present
+    update_cache: yes
+
+- name: Create Nginx upstream config from template 
+  template:
+    src: nginx.conf.j2
+    dest: /etc/nginx/conf.d/loadbalancer.conf
+  notify: restart nginx
+
+- name: Ensure Nginx is running
+  service:
+    name: nginx
+    state: started
+    enabled: yes 
